@@ -7,6 +7,11 @@ segment and alerts when something claims an IP address that already
 belongs to another MAC. That is the signature of an ARP cache poisoning
 or man-in-the-middle attack.
 
+## Status
+
+Standalone tool. It runs on a live interface or a PCAP and is tested in CI.
+It is not wired into SOCAtelier: the lab does not ingest ArpSieve alerts yet.
+
 ## What it does
 
 - Real-time ARP monitoring on a live interface
@@ -78,7 +83,7 @@ Real alert on the poisoned capture:
 
 Part of the same home-SOC stack:
 
-- [SOCAtelier](https://github.com/boluwajioadepojuw/SOCAtelier) - the lab console and detection engine this tool can feed
+- [SOCAtelier](https://github.com/boluwajioadepojuw/SOCAtelier) - the lab console this tool could feed in a future integration (not wired today)
 - [DomainSieve](https://github.com/boluwajioadepojuw/DomainSieve) - gateway rules from newly registered domains
 - [IocVerdict](https://github.com/boluwajioadepojuw/IocVerdict) - IOC enrichment for the indicators these alerts surface
 - [SigScope](https://github.com/boluwajioadepojuw/SigScope) - ATT&CK coverage gate for the Sigma rules behind the detections
